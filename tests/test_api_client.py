@@ -34,6 +34,13 @@ def test_get_post_timeout():
         with pytest.raises(requests.exceptions.Timeout):
             get_post()
 
+def test_get_post_connection_error():
+    with patch("src.api_client.requests.get") as mock_get:
+        mock_get.side_effect = requests.exceptions.ConnectionError
+
+        with pytest.raises(requests.exceptions.ConnectionError):
+            get_post()
+            
 def test_get_post_http_error():
     with patch("src.api_client.requests.get") as mock_get:
         mock_get.return_value.raise_for_status.side_effect = (
