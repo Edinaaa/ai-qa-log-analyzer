@@ -70,11 +70,14 @@ ai-qa-log-analyzer/
 │   ├── file_reader.py
 │   ├── log_parser.py
 │   ├── log_analyzer.py
+│   ├── analyze_log_file.py
 │   └── api_client.py
 │
 ├── tests/
-│   ├── test_log_parser.py
+│   ├── test_analyze_log_file.py
 │   ├── test_log_analyzer.py
+│   ├── test_log_parser.py
+│   ├── test_read_logs.py
 │   └── test_api_client.py
 │
 ├── requirements.txt
