@@ -1,18 +1,9 @@
 
 import json
 from anthropic import Anthropic
-from dotenv import load_dotenv
-
-load_dotenv()
 
 
-def get_client():
-    return Anthropic()
-
-
-def explain_log_summary(summary: dict) -> str:
-    client = get_client()
-
+def explain_log_summary(summary: dict, client: Anthropic) -> str:
     summary_text = json.dumps(summary, indent=2)
 
     system_prompt = """
@@ -32,7 +23,7 @@ def explain_log_summary(summary: dict) -> str:
     """
 
     response = client.messages.create(
-        model="claude-sonnet-5-5",
+        model="claude-haiku-5-5",
         max_tokens=1000,
         system=system_prompt,
         messages=[
@@ -46,4 +37,13 @@ def explain_log_summary(summary: dict) -> str:
         ]
     )
 
-    return response.content[0].text
+    text_blocks = [
+        block.text
+        for block in response.content
+        if block.type == "text"
+    ]
+
+    if not text_blocks:
+        raise ValueError("Claude returned no text response.")
+
+    return "\n".join(text_blocks)

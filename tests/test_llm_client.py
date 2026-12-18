@@ -20,14 +20,13 @@ def test_explain_log_summary():
 
     mock_client = MagicMock()
     mock_client.messages.create.return_value.content = [
-        MagicMock(text="Possible database connection issue.")
-    ]
-
-    with patch(
-        "src.llm_client.get_client",
-        return_value=mock_client
-    ):
-        result = explain_log_summary(summary)
+    MagicMock(
+        type="text",
+        text="Possible database connection issue."
+    )
+]
+    
+    result = explain_log_summary(summary, mock_client)
 
     assert result == "Possible database connection issue."
 
