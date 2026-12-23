@@ -1,8 +1,11 @@
 from src.log_parser import parse_log_line
 
+# Levels that matter when investigating a problem.
+IMPORTANT_LEVELS = {"warning", "warn", "error", "critical", "fatal"}
+
 def analyze_logs(logs: list[str]) -> dict:
     log_summary = {}
-    error_messages = []
+    important_events = []
     invalid_lines = []
     for log in logs:
         parsed_log = parse_log_line(log)
@@ -16,10 +19,14 @@ def analyze_logs(logs: list[str]) -> dict:
         log_summary.setdefault(level, 0)
         log_summary[level] += 1
 
-        if  level  == "error":
-            error_messages.append(parsed_log.get("message"))
+        if level in IMPORTANT_LEVELS:
+            important_events.append({
+                "timestamp": f"{parsed_log['date']} {parsed_log['time']}",
+                "level": level,
+                "message": parsed_log["message"],
+            })
     return {
         "summary": log_summary,
         "invalid_lines": invalid_lines,
-        "errors": error_messages
+        "important_events": important_events
     }

@@ -1,0 +1,10 @@
+2026-12-22 08:58:02.114 INFO  [server] Shutting down v2.3.1 (SIGTERM received)
+2026-12-22 08:58:02.340 INFO  [prisma] Disconnected from database
+2026-12-22 08:58:09.871 INFO  [server] Starting jobs-api v2.4.0 (node v22.11.0, env=production)
+2026-12-22 08:58:09.902 INFO  [config] Loaded configuration: DB_POOL_SIZE=2 (previous: 20), DB_POOL_TIMEOUT=10000ms, PORT=3000
+2026-12-22 08:58:10.455 INFO  [prisma] Connected to postgresql://db.internal:5432/jobs
+2026-12-22 08:58:10.460 INFO  [server] Listening on port 3000
+2026-12-22 08:58:40.012 INFO  [health] GET /health 200 4ms
+2026-12-22 09:01:12.233 INFO  [http] reqId=a101 GET /api/applications 200 48ms userId=17
+2026-12-22 09:02:45.918 INFO  [http] reqId=a102 POST /api/applications 201 71ms userId=17
+2026-12-22 09:04:03.507 WARN  [auth] reqId=a103 JWT expired for userId=42
